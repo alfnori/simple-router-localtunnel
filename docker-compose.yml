@@ -1,0 +1,17 @@
+version: '3.8'
+services:
+  router:
+    build:
+      context: .
+      args:
+        LISTEN_PORT: ${LISTEN_PORT:-3456}
+        TUNNEL_PORT: ${TUNNEL_PORT:-3333}
+        TARGET_NAME: ${TARGET_NAME:-default}
+    image: router-${TARGET_NAME:-default}
+    container_name: router-${TARGET_NAME:-default}
+    network_mode: "host"
+    environment:
+      - LISTEN_PORT=${LISTEN_PORT:-3456}
+      - TUNNEL_PORT=${TUNNEL_PORT:-3333}
+      - TARGET_NAME=${TARGET_NAME:-default}
+    restart: unless-stopped
